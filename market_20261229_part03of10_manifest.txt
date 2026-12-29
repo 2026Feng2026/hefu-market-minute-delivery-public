@@ -1,0 +1,17 @@
+12-29 分钟增量交付清单 · 第 03/10 卷（GitHub 通道第一阶段验证用单卷）
+数据日期：2026-12-29
+生成时间：2026-12-29 17:55:08
+文件名称：market_20261229_part03of10.db.zip
+文件大小：3622097 bytes (3.45 MB)
+ZIP SHA256：0b39352245ddd64325f1773307dea525138029b228374bdd31b95354d11f6663
+内部DB：market_20261229_part03of10.db (38191104 bytes)
+DB SHA256：ff0f59e91c0888827d7d7b82efa45a608735a3a523d8b9def57ff4da7a06a5f5
+SQLite完整性：ok
+代码区间：002640~300226，共 536 只
+minute_bars：154901 根；分周期：[('m1', 129117), ('m15', 32), ('m30', 16), ('m5', 25728), ('m60', 8)]
+bars_manifest：1078 条
+全量口径：12-29 共 10 卷、1,452,772 根、5,027 代码，代码集合不相交，10 卷全收才完整；本卷仅用于通道验收，不代表当日全量已交付。
+字段版本：code,period,day,datetime,open,close,high,low,volume_hands,source_path,sha256
+单位口径：volume_hands 混单位（科创688/689按股、其余按手），正式会签前禁止跨板块求和；无真实成交额字段，禁止用未验证缩放额冒充；源 ifzq.gtimg.cn mkline FORMAL_CLOSE。
+缺失与异常：相对12-25少 000679，原因待核、不补造。
+灌库规则：各卷代码集合不相交，全部卷灌入才完整；ATTACH 后 INSERT INTO minute_bars SELECT * FROM part.minute_bars；bars_manifest 同；冲突时先 DELETE 同 day 旧行。已有数据仅取增量，不重复灌。

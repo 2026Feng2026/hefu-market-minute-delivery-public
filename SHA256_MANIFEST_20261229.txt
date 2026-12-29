@@ -1,0 +1,21 @@
+合符全市场分钟数据交付总清单 · 2026-12-29（10 卷全量，GitHub 公开中转）
+生成时间：2026-12-29 23:08:57
+字段：code,period,day,datetime,open,close,high,low,volume_hands,source_path,sha256
+单位口径：volume_hands 混单位（科创688/689按股、其余按手），正式会签前禁止跨板块求和；无真实成交额字段；源 ifzq.gtimg.cn mkline FORMAL_CLOSE。
+灌库规则：10 卷代码集合不相交，全收才完整；ATTACH 后 INSERT INTO minute_bars/bars_manifest SELECT * FROM part.*；冲突先 DELETE 同 day 旧行。
+
+卷号                        字节         行数     代码  完整性      SHA256(ZIP)  SHA256(DB)
+market_20261229_part01of10.db.zip     3528784     154874    536  ok       240a147c27c402873d95d0e8608a75826ba35a034efb0ecf045128b2de4ac0e0  600d4735d3e17603ae3a9316743cfa7a3d0043f7bd40b6699c7d78a693b0ab46
+market_20261229_part02of10.db.zip     3505970     154971    536  ok       bcb469efe99fbb652194f9d21ebbca7f732783df2c99d730256ca0d82a243bba  2c8aa6eb003927eb784ff70555a39c0b959b03427a6c78ea8fc053e05f3599de
+market_20261229_part03of10.db.zip     3622097     154901    536  ok       0b39352245ddd64325f1773307dea525138029b228374bdd31b95354d11f6663  ff0f59e91c0888827d7d7b82efa45a608735a3a523d8b9def57ff4da7a06a5f5
+market_20261229_part04of10.db.zip     3751438     154845    536  ok       64b07281c1cbc3752edc683f479981268442addfba49d85bd97467c76bd5bf39  75ed90dc7d18c51a61626b82d74ebf280e9a9f56decf721884f0c808ddf85108
+market_20261229_part05of10.db.zip     3890539     154764    536  ok       3c59af357f51aacca9ccf34a95c3781deb2ab2faa47e93cc045092990c38e084  756e50646eb04efae4f1f778577c31f0381c93d439dd8d14151c61cef0d6a34b
+market_20261229_part06of10.db.zip     3592105     154986    536  ok       5344f87b3c16ca0d74e5206faa4003a71cd3edca53e83e5eedc1d6be9a054fcd  90c2a73c69f9211ede28d2ff8fd0f9ea7c6a44e93cf8ae2bc8167fa5e9c24797
+market_20261229_part07of10.db.zip     3446906     154957    536  ok       432400101efc15e400d69aa78eb9f55f9d6faaf2085475bb21583b3a8dcddff9  2e2c5c163add972590e8b2c8b47c74cfa4097500029cbf8746f810007118b669
+market_20261229_part08of10.db.zip     3718281     154925    536  ok       c6d5da8baa86e6c36520e3d39b271a0493d6c71b79e50f70c4e93d266b80c27f  e2ac3327d717d2c6b0ee99c694e048b046fbb74eca061f344de3a470eade6978
+market_20261229_part09of10.db.zip     4033636     154891    536  ok       49b253176d09792615c61416a2f38d68a335a17d84ff0409fa24a9a82cdf11f2  3a5d8f1f615c8f2cf649758abed8d2390bedc97cb25023d8b5bd95c6e5028190
+market_20261229_part10of10.db.zip     1556678      58658    203  ok       97817451ad47c3ce1d9bce95cf61b6fb5393f6e3ba8e8eb6a416cf94431460b8  30abbcb63aa0dc6c9ce2d94a2116e5f882d32a7c4953c9824309d9df1f364abc
+
+合计：10 卷 34646434 字节 / 1452772 根 minute_bars；每卷独立 integrity_check=ok。
+缺失：相对12-25少 000679，原因待核、不补造。
+本清单仅为数据完整性校验口径，不含账户金额、不点标、不给交易指令。
