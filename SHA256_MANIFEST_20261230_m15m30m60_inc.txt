@@ -1,0 +1,15 @@
+合符全市场分钟数据增量清单 · 2026-12-30（仅 m15/m30/m60，单卷整包）
+生成时间：2026-12-30 20:19:29
+字段：code,period,day,datetime,open,close,high,low,volume_hands,source_path,sha256
+口径：仅 14 只 × m15/m30/m60 共 42 个文件（来自 raw_base/minute，由 16:00 StockLab_RawBaseFetch 落盘），经 WorkBuddy 补装进主库后导出；纯按行增量，只含 datetime > 11:30 的根（m15 13:15 起、m30 13:30 起、m60 14:00 起）；不含 m1/m5。
+本包为增量：m1/m5 全日件已于 18:29 前（commit 8487d2b3）发过，按北辰「只发增量、不重发全量」不再重发。
+单位口径：volume_hands 混单位（科创688/689按股、其余按手），正式会签前禁止跨板块求和；无真实成交额字段。
+灌库：单卷整包；ATTACH 后 INSERT INTO minute_bars / bars_manifest SELECT * FROM part.*；只补 m15/m30/m60，不动 m1/m5 与其他日期。
+
+文件：market_20261230_m15m30m60_inc.db.zip
+  ZIP 字节：13144    DB 字节：86016
+  行数：196（m15 112；m30 56；m60 28）   代码：14   清单：42 条   integrity_check：ok
+  SHA256(ZIP)：42dbaf856b2a9bd15ea8cff20db84e6056a3c6d7a99c60ae9e4513f97b9d24be
+  SHA256(DB) ：68ad2b83dec2acfa064099e6046408b0b2a27a9758169e901119aa7170f698f7
+
+本清单仅为数据完整性校验口径，不含账户金额、不点标、不给交易指令。
