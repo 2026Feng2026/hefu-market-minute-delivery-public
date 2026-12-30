@@ -1,0 +1,16 @@
+合符全市场分钟数据交付总清单 · 2026-12-30 全日正式（单卷整包，GitHub 公开中转）
+生成时间：2026-12-30 17:25:59
+字段：code,period,day,datetime,open,close,high,low,volume_hands,source_path,sha256
+口径：FORMAL_CLOSE（09:30—15:00），来自 15:35 StockLab_Minute1535 正式取数落盘 raw_base/minute（mulin-auto），经 WorkBuddy 日定向装库（不重取数、不改 CSV）；m1 最多 241 根、m5 48 根；缺分钟为源端缺失/临停，未补造。
+单位口径：volume_hands 混单位（科创688/689按股、其余按手），正式会签前禁止跨板块求和；无真实成交额字段（CSV 内 amount_unverified_do_not_use 标注为 UNVERIFIED，不写入）。
+覆盖：5,029 只 × m1/m5，共 10,058 文件 / 1,453,078 行（m1 1,211,686；m5 241,392），时间 09:30—15:00；m1 有 182 只不足 241 根（临停/源端缺分钟）。
+说明：14 只 m15/m30/m60 共 42 个文件待 16:00 StockLab_RawBaseFetch 结束后另批补装主库，未包含在本包；本包与 12-30 上午 1130 临时快照（MORNING_CLOSE_SNAPSHOT，已清理）不是同一口径，请以本 FORMAL_CLOSE 版为准。
+灌库：单卷整包；ATTACH 后 INSERT INTO minute_bars / bars_manifest SELECT * FROM part.*；冲突时先 DELETE 同 day 旧行。
+
+文件：market_20261230.db.zip
+  ZIP 字节：35031888    DB 字节：358359040
+  行数：1453078（m1 1211686；m5 241392）   代码：5029   清单：10058 条   integrity_check：ok
+  SHA256(ZIP)：4cbba246e10246c9d0b1d6d51741ebccccba8e37512eca97f008d0fcea73c220
+  SHA256(DB) ：647eec4fed7eb482040211b02232ff2f663cf83df7094f682a7ff3bcae22bcc9
+
+本清单仅为数据完整性校验口径，不含账户金额、不点标、不给交易指令。
